@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Measure of a Person</title>
+<meta name="description" content="A digital exhibit on eugenics, MIT, and how scientific measurements became judgments about people's lives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, sober: a museum exhibit about harm, told plainly in the team's own words
+   IDEA   a measuring instrument: an engraved rule on a cobalt drafting board, red marks for what was labeled
+   PICTURE Terman's 1916 IQ classification drawn as a ruler that stops before "worth"; later a live dot population with a movable cutoff
+   COLOUR white ground, cobalt #1c3fd1 bands, red #d42c19 marks; night #0e1117
+   TYPE   Archivo condensed 800 for display, Archivo for text, Courier Prime for quoted documents
+   LAYOUT title across the top, ruler full-bleed beneath; sections alternate text-with-object; phone stacks title, ruler (swipe), text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#15171c,#eceef3);--muted:light-dark(#4f5668,#a7aebd);--soft:light-dark(#f2f4fa,#161a23);--line:light-dark(#d6dae6,#2a3142);--blue:light-dark(#1c3fd1,#7f98ff);--band:light-dark(#1c3fd1,#16267a);--red:light-dark(#d42c19,#ff6350);--rule:light-dark(#ffffff,#e4e8f2);--card:light-dark(#ffffff,#1b202b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.soft{background:var(--soft)}
+.cob{background:var(--band);color:#fff}
+h1,h2,.disp{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:72%;font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;margin:0}
+h1{font-size:clamp(52px,10vw,124px)}
+h2{font-size:clamp(32px,4.4vw,50px);max-width:22ch}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:62ch}
+.intro{max-width:68ch;color:var(--muted);margin-top:14px}
+.small{font-size:14px;color:var(--muted)}
+.cob .small{color:#dfe5ff}
+.scroll{overflow-x:auto}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+/* header */
+.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.bar{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{font-weight:800;font-stretch:72%;font-size:21px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px;border-radius:6px;white-space:nowrap}
+.links a:hover,.links a:focus-visible{background:var(--soft);color:var(--blue)}
+.prog{height:9px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 80px);background-size:auto 5px,auto 9px;background-repeat:repeat-x;position:relative}
+.prog i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+@media(max-width:700px){.bar{flex-wrap:wrap;gap:0}.links{margin-left:0;width:100%}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.sub{font-size:clamp(20px,2.2vw,27px);font-weight:600;margin-top:14px;max-width:30ch;line-height:1.25}
+.qs{list-style:none;padding:0;margin:16px 0 22px}
+.qs li{font-weight:700;font-size:19px;line-height:1.3;padding:10px 0 10px 18px;border-left:3px solid var(--red);margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:6px;background:var(--blue);color:var(--bg);font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid var(--blue);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cob .btn{background:#fff;color:#1c3fd1;border-color:#fff}
+.cob .btn.ghost{background:transparent;color:#fff}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.rulerwrap{padding-top:clamp(22px,3vw,38px);padding-bottom:clamp(22px,3vw,38px)}
+.rulerbox{position:relative;height:236px;min-width:820px}
+.rulerbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.rulerbox text{font-family:Archivo,sans-serif}
+.cap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin-top:10px}
+.cap p{margin:0;max-width:78ch;font-size:15px}
+.swipe{display:none}
+@media(max-width:860px){.swipe{display:block}}
+/* eugenics */
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:26px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.def{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.def .word{font-size:44px;font-weight:800;font-stretch:72%;line-height:1}
+.def .pos{font-style:italic;color:var(--muted)}
+.def ul{margin:14px 0 0;padding:0;list-style:none}
+.def li{padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.state{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.3;border-left:4px solid var(--red);padding-left:18px;margin-top:22px;max-width:40ch}
+/* chain */
+.chain{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.chain li{position:relative;padding:22px 26px 6px 0}
+.chain li::before{content:"";position:absolute;top:-9px;left:0;width:3px;height:16px;background:var(--red)}
+.chain li:not(:last-child)::after{content:"";position:absolute;top:-7px;right:16px;width:11px;height:11px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg)}
+.chain b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
+.chain p{font-size:17px;font-weight:600;line-height:1.4}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.chain li::after{display:none}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}}
+.after{max-width:70ch;margin-top:22px}
+/* timeline */
+.tl{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;border-top:3px solid var(--ink);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px) top/100% 8px no-repeat}
+.tl li{position:relative;padding-top:24px}
+.tl li::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--soft)}
+.tl .y{display:block;font-size:clamp(36px,4vw,48px);font-weight:800;font-stretch:72%;line-height:1;color:var(--blue);margin-bottom:10px}
+.tl p{font-size:16px;margin:0}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr);gap:0;border-top:0;background:none;border-left:3px solid var(--ink);padding-left:20px}.tl li{padding:12px 0}.tl li::before{top:20px;left:-29px}}
+.ask{margin-top:40px;font-size:clamp(26px,3.2vw,38px);max-width:30ch}
+/* mit */
+.mitg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:26px;align-items:start}
+@media(max-width:860px){.mitg{grid-template-columns:minmax(0,1fr)}}
+.role{color:var(--red);font-weight:700;font-size:15px;margin-bottom:4px}
+.who h3{font-size:30px;font-stretch:80%;font-weight:800}
+.pages{display:flex;flex-direction:column;gap:18px}
+.page{background:#fdfdfb;color:#1d2230;border-radius:4px;padding:20px 22px;box-shadow:0 1px 0 #c9cfdc,0 14px 28px -18px rgba(10,20,60,.55)}
+.page:first-child{transform:rotate(-.7deg)}
+.page:last-child{transform:rotate(.5deg)}
+.page .hd{font-size:14px;color:#4b5266;border-bottom:1px solid #d6dae6;padding-bottom:8px;margin-bottom:12px}
+.page q{display:block;font:700 clamp(19px,2vw,23px)/1.4 "Courier Prime","Courier New",monospace;quotes:"“" "”"}
+/* exhibit */
+.stations{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.stations li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.stations b{display:block;color:var(--red);font-size:15px;margin-bottom:6px}
+.stations p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:860px){.stations{grid-template-columns:minmax(0,1fr)}}
+.pull{margin:28px 0 0;padding:20px 22px;background:var(--card);border-left:4px solid var(--blue);font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.4;max-width:60ch}
+.pull cite{display:block;font-size:15px;font-weight:400;font-style:normal;color:var(--muted);margin-top:8px}
+.avoid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:14px}
+@media(max-width:860px){.avoid{grid-template-columns:minmax(0,1fr)}}
+.avoid div{border-top:2px solid var(--ink);padding-top:12px}
+.avoid p{font-size:16px;margin:0}
+/* line tool */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,3vw,40px);margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.tool .ctl{order:2}}
+.seg{display:inline-flex;border:1.5px solid var(--blue);border-radius:7px;overflow:hidden}
+.seg button{min-height:44px;min-width:76px;border:0;background:transparent;color:var(--blue);font:700 16px Archivo,sans-serif;cursor:pointer;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.presets{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.presets button{min-height:44px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font:500 15px Archivo,sans-serif;padding:8px 12px;cursor:pointer}
+.presets button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+label.sl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);cursor:pointer}
+.read{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.read b{font-size:clamp(56px,8vw,84px);font-weight:800;font-stretch:72%;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.read span{font-size:18px;font-weight:600;max-width:16em;line-height:1.3}
+.note{font-size:15px;min-height:3.2em;margin-top:10px}
+.plot{min-height:380px}
+.plot text{font-family:Archivo,sans-serif;font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+/* takeaway */
+.take{font-size:clamp(38px,6vw,76px);max-width:18ch}
+.take em{font-style:normal;text-decoration:underline;text-decoration-color:#ff7a68;text-decoration-thickness:5px;text-underline-offset:8px}
+.cob .lede{color:#e8ecff;margin:26px 0 28px}
+/* sources */
+.src{padding-left:20px;margin:22px 0 0;font-size:15px;max-width:90ch}
+.src li{margin-bottom:10px}
+.src a{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line)}
+footer p{font-size:14px;color:var(--muted);max-width:80ch}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top">The Measure of a Person</a>
+    <nav class="links scroll" aria-label="Sections">
+      <a href="#eugenics">Eugenics</a><a href="#science">Science</a><a href="#timeline">Never ended</a><a href="#mit">MIT</a><a href="#exhibit">Our exhibit</a><a href="#line">IQ &amp; BMI</a><a href="#takeaway">Takeaway</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>The Measure of a Person</h1>
+      <p class="sub">Eugenics, MIT, and the science of ranking human worth</p>
+    </div>
+    <div>
+      <p class="lede">A digital exhibit on how scientific measurements become judgments about people’s lives.</p>
+      <ul class="qs">
+        <li>Who decides what counts as normal?</li>
+        <li>How can a score affect someone’s opportunities?</li>
+      </ul>
+      <div class="btns"><a class="btn" href="#eugenics">Start the exhibit</a><a class="btn ghost" href="#line">Draw the line yourself</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cob rulerwrap" aria-label="Terman's 1916 classification drawn as a ruler">
+  <div class="scroll" style="padding-inline:max(3vw,10px)">
+    <div class="rulerbox wrap"><svg id="ruler" role="img" aria-label="A ruler from 0 to 160 marked with Lewis Terman's 1916 IQ categories, from idiot at the bottom to near genius at the top. Past the end of the ruler is an empty dashed box labeled worth, not on this scale."></svg></div>
+  </div>
+  <div class="wrap cap" style="padding-inline:max(5vw,16px)">
+    <p>Lewis Terman’s 1916 IQ categories, drawn as a ruler. The words are his.</p>
+    <p class="small swipe">Swipe along the ruler to read the whole scale.</p>
+  </div>
+</section>
+
+<section class="band soft" id="eugenics">
+  <div class="wrap">
+    <h2>Eugenics claimed people could be improved by controlling who was born</h2>
+    <div class="two">
+      <div>
+        <p>Eugenics emerged in the late nineteenth century. Its founder, Francis Galton, believed society could be improved by encouraging people with desirable traits to have children and discouraging those considered inferior.</p>
+        <p>It was presented as a scientific approach to social progress, but it rested on flawed assumptions about how complex traits like intelligence, disability, and poverty are inherited. In the United States it contributed to laws permitting involuntary sterilization that targeted people with disabilities. Nazi Germany adopted eugenic principles to justify racial persecution and mass murder.</p>
+        <p class="state">Its foundations were flawed. What makes eugenics significant is that society let contested scientific claims become widely accepted, then used them to decide whose reproductive freedom deserved protection.</p>
+      </div>
+      <aside class="def">
+        <div class="word">eugenics</div>
+        <p class="pos">From the Greek for “good birth.”</p>
+        <ul>
+          <li>An ideology that claimed the human population may be “improved by controlling reproduction.”</li>
+          <li>Scientific institutions and experts played a central role in legitimizing it.</li>
+          <li>Although discredited after World War II, its underlying ideas persist in modern discussions of intelligence and genetics.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="science">
+  <div class="wrap">
+    <h2>Scientific institutions made eugenics look rational and evidence-based</h2>
+    <p class="intro">Universities, laboratories, medical professionals, statisticians, and government agencies did not simply repeat eugenic ideas. They helped create the categories and methods used to justify them.</p>
+    <ol class="chain">
+      <li><b>Assumption</b><p>Traits like intelligence and disability are measurable and largely hereditary.</p></li>
+      <li><b>Method</b><p>Statistical tools such as correlation make these claims look objective (Clayton).</p></li>
+      <li><b>Classification</b><p>Intelligence tests sort people by supposedly measurable ability (Stetler).</p></li>
+      <li><b>Policy</b><p>Scientific authority turns these assumptions into laws and institutional practices.</p></li>
+    </ol>
+    <p class="after">Important statistical methods were developed alongside efforts to prove that human differences were inherited (Clayton). Research can reflect the assumptions of the people doing it, and because respected experts promoted these ideas, they looked rational rather than political or discriminatory.</p>
+  </div>
+</section>
+
+<section class="band soft" id="timeline">
+  <div class="wrap">
+    <h2>Eugenics was discredited, but it never truly ended</h2>
+    <p class="intro">After Nazi atrocities discredited the word, its ideas were quietly renamed and absorbed into mainstream science (Obasogie).</p>
+    <ol class="tl">
+      <li><span class="y">1945</span><p>Nazi atrocities discredit the word “eugenics.”</p></li>
+      <li><span class="y">1954</span><p><i>Annals of Eugenics</i> is renamed <i>Annals of Human Genetics</i>.</p></li>
+      <li><span class="y">1979</span><p>California is still sterilizing disabled and institutionalized people.</p></li>
+      <li><span class="y">2010</span><p>Women in California prisons are still being sterilized.</p></li>
+      <li><span class="y">Today</span><p>Embryo screening and prenatal testing give parents and doctors growing power to decide which children are born. They offer real medical benefits, and raise the question eugenicists once answered for everyone else.</p></li>
+    </ol>
+    <p class="ask disp">Who decides which lives are desirable, and which differences count as “defects”?</p>
+  </div>
+</section>
+
+<section class="band" id="mit">
+  <div class="wrap">
+    <h2>MIT’s history is intertwined with the eugenics movement</h2>
+    <div class="mitg">
+      <div class="who">
+        <div class="role">MIT president, 1881 to 1897</div>
+        <h3>Francis Amasa Walker</h3>
+        <p>Walker was an economist associated with the “race-suicide theory,” which contrasted high birth rates among recent Southern and Eastern European immigrants with falling rates among native-born “old-stock” Anglo-Saxon Americans (Leonard).</p>
+        <p>From its early years, MIT’s leadership was shaped by ideas of race hierarchy tied to the eugenics movement. Our exhibit acknowledges that involvement and looks for its legacies in the university’s structure, academic processes, and scholarly output.</p>
+      </div>
+      <div class="pages">
+        <figure class="page" style="margin:0"><div class="hd">Walker, <i>Discussions in Economics and Statistics</i>, Vol. II, 1899</div><q>The native element failed to maintain its previous rate of increase… because the foreigners came in such swarms.</q></figure>
+        <figure class="page" style="margin:0"><div class="hd">Walker, <i>Discussions in Economics and Statistics</i>, Vol. II, 1899</div><q>We must strain out of the blood of the race more of the taint inherited from a bad and vicious past.</q></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="exhibit">
+  <div class="wrap">
+    <h2>Our exhibit shows how measurements become judgments about people’s lives</h2>
+    <ol class="stations">
+      <li><b>Visitors start with</b><h3>Historical tests and classification charts</h3><p>Shown alongside accounts from the people affected by their use.</p></li>
+      <li><b>Then they see</b><h3>MIT’s connection to eugenics</h3><p>From Walker’s race-suicide theory to the legacies it left.</p></li>
+      <li><b>Finally</b><h3>Familiar measures like BMI and IQ</h3><p>Numbers visitors have been given about themselves.</p></li>
+    </ol>
+    <p class="pull">IQ tests helped create a “high-stakes system of classification” that shaped which educational opportunities students could access.<cite>Stetler, 2025</cite></p>
+    <h3 style="margin-top:40px;font-size:24px">What the exhibit avoids</h3>
+    <div class="avoid">
+      <div><h3>Calling it a fringe idea</h3><p>Respected scientists supported eugenics, and key statistical methods grew up alongside it (Clayton).</p></div>
+      <div><h3>Treating it as only about race</h3><p>Ideas about intelligence and disability were used to separate students and limit their education (Stetler).</p></div>
+      <div><h3>Suggesting it has disappeared</h3><p>IQ scores can still make unequal opportunities look like natural differences in ability (Stetler).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="line">
+  <div class="wrap">
+    <h2>A cutoff decides who counts as normal</h2>
+    <p class="intro">Move the line on IQ or BMI, or pick a historical definition. The people stay the same; only their label changes.</p>
+    <div class="tool">
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Measure"><button type="button" id="mIQ" aria-pressed="true">IQ</button><button type="button" id="mBMI" aria-pressed="false">BMI</button></div>
+        <div class="presets" id="presets"></div>
+        <label class="sl" for="cut">Where the line sits: <span id="lineVal"></span></label>
+        <input type="range" id="cut" min="40" max="130" step="1" value="85">
+        <div class="read" aria-live="polite"><b id="count">16</b><span id="countLbl">of 100 people labeled as having an intellectual disability</span></div>
+        <p class="note" id="note"></p>
+      </div>
+      <div>
+        <div class="fig plot"><svg id="plot" role="img" aria-label="Dot plot of 100 people; dots past the line are red"></svg></div>
+        <p class="small" style="margin:8px 0 0">100 illustrative people. IQ: average 100, standard deviation 15. BMI: spread roughly like U.S. adults today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cob" id="takeaway">
+  <div class="wrap">
+    <h2 class="take">A score can measure a difference but cannot tell us what someone is <em>worth</em>.</h2>
+    <p class="lede">Visitors should leave thinking about who decides what counts as intelligence or “fitness,” and how those judgments affect people’s lives.</p>
+    <div class="btns"><a class="btn" href="#top">Back to the ruler</a><a class="btn ghost" href="#sources">Read our sources</a></div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="wrap">
+    <h2>Works cited</h2>
+    <ol class="src">
+      <li>Clayton. “The ‘Correlation’ Between Statistics and Eugenics.” <i>Los Angeles Review of Books</i>. <a href="https://lareviewofbooks.org/article/the-correlation-between-statistics-and-eugenics/">lareviewofbooks.org/article/the-correlation-between-statistics-and-eugenics</a></li>
+      <li>Leonard, T. C. (2005). Retrospectives: Eugenics and economics in the Progressive Era. <i>Journal of Economic Perspectives, 19</i>(4), 207–224. <a href="https://doi.org/10.1257/089533005775196642">doi.org/10.1257/089533005775196642</a></li>
+      <li>Obasogie, Osagie K. “Legacies of Eugenics: An Introduction.” <i>Los Angeles Review of Books</i>, 17 Apr. 2024. <a href="https://lareviewofbooks.org/article/legacies-of-eugenics-an-introduction/">lareviewofbooks.org/article/legacies-of-eugenics-an-introduction</a></li>
+      <li>Stetler, Pepper. “Trumpian ‘Common Sense’ and the History of IQ Tests.” <i>Los Angeles Review of Books</i>. <a href="https://lareviewofbooks.org/article/trumpian-common-sense-and-the-history-of-iq-tests/">lareviewofbooks.org/article/trumpian-common-sense-and-the-history-of-iq-tests</a></li>
+      <li>Walker, F. A. (1899). <i>Discussions in economics and statistics</i> (D. R. Dewey, Ed.; Vol. 2). Henry Holt and Company.</li>
+    </ol>
+    <p class="small" style="margin-top:18px">Also shown: ruler labels from Lewis Terman, <i>The Measurement of Intelligence</i> (1916); historical cutoffs from the American Association on Mental Deficiency (1959, 1973) and the National Institutes of Health (1998).</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>The Measure of a Person.</b> A digital exhibit built from our Unit 3 presentation and historical advisory memo. Period labels like “moron” are quoted to show how they were used.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+
+/* scroll ruler in the header */
+const prog = $('#prog');
+const onScroll = () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const p = max > 0 ? h.scrollTop / max : 0;
+  prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
+};
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+
+/* hero ruler */
+const rs = $('#ruler');
+const cats = [[0,25,'idiot','a'],[25,50,'imbecile','b'],[50,70,'moron','a'],[70,80,'borderline','b'],[80,90,'dullness','a'],[90,110,'average','b'],[110,120,'superior','a'],[120,140,'very superior','b'],[140,160,'near genius or genius','a']];
+const drawRuler = () => {
+  const W = rs.clientWidth;
+  if (!W) return;
+  const ml = 12, mr = 12, U = 200, k = (W - ml - mr) / U, x = u => ml + u * k;
+  const top = 70, bh = 62, len = x(160) - x(0);
+  let g = '<defs><clipPath id="rb"><rect x="' + x(0) + '" y="' + top + '" width="' + len + '" height="' + bh + '" rx="6"/></clipPath></defs>';
+  g += '<rect x="' + (x(0) + 5) + '" y="' + (top + 9) + '" width="' + len + '" height="' + bh + '" rx="6" fill="#06104a" opacity=".45"/>';
+  g += '<g clip-path="url(#rb)"><rect x="' + x(0) + '" y="' + top + '" width="' + len + '" height="' + bh + '" fill="var(--rule)"/>';
+  g += '<rect x="' + x(0) + '" y="' + top + '" width="' + (x(70) - x(0)) + '" height="' + bh + '" fill="#d42c19" opacity=".16"/>';
+  g += '<rect x="' + x(0) + '" y="' + (top + bh - 5) + '" width="' + len + '" height="5" fill="#15171c" opacity=".08"/>';
+  g += '<rect x="' + x(0) + '" y="' + top + '" width="' + len + '" height="2" fill="#fff"/></g>';
+  const step = k >= 3.5 ? 1 : 5;
+  for (let u = 0; u <= 160; u += step) {
+    const L = u % 10 === 0 ? 22 : u % 5 === 0 ? 14 : 8;
+    g += '<line x1="' + x(u) + '" y1="' + top + '" x2="' + x(u) + '" y2="' + (top + L) + '" stroke="#15171c" stroke-width="' + (u % 10 ? 1 : 1.6) + '"/>';
+  }
+  const every = k < 4.6 ? 20 : 10;
+  for (let u = 0; u <= 150; u += every) {
+    g += '<text x="' + (x(u) + 3) + '" y="' + (top + bh - 13) + '" font-size="13" fill="#15171c">' + u + '</text>';
+  }
+  cats.forEach(c => {
+    if (c[0] > 0) g += '<line x1="' + x(c[0]) + '" y1="' + top + '" x2="' + x(c[0]) + '" y2="' + (top + 32) + '" stroke="#d42c19" stroke-width="2.4"/>';
+    const cx = x((c[0] + c[1]) / 2);
+    if (c[3] === 'a') {
+      g += '<line x1="' + cx + '" y1="' + (top - 20) + '" x2="' + cx + '" y2="' + (top - 4) + '" stroke="#fff" stroke-opacity=".7"/>';
+      g += '<text x="' + cx + '" y="' + (top - 26) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">' + c[2] + '</text>';
+    } else {
+      g += '<line x1="' + cx + '" y1="' + (top + bh + 4) + '" x2="' + cx + '" y2="' + (top + bh + 20) + '" stroke="#fff" stroke-opacity=".7"/>';
+      g += '<text x="' + cx + '" y="' + (top + bh + 36) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">' + c[2] + '</text>';
+    }
+  });
+  const wx = x(165), ww = x(198) - x(165), wc = wx + ww / 2;
+  g += '<rect x="' + wx + '" y="' + top + '" width="' + ww + '" height="' + bh + '" rx="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>';
+  g += '<text x="' + wc + '" y="' + (top + 28) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">worth</text>';
+  g += '<text x="' + wc + '" y="' + (top + 47) + '" text-anchor="middle" font-size="13" fill="#fff">not on this scale</text>';
+  const by = top + bh + 56;
+  g += '<path d="M' + x(0) + ' ' + (by - 6) + 'V' + by + 'H' + x(70) + 'V' + (by - 6) + '" fill="none" stroke="#fff" stroke-width="2"/>';
+  g += '<text x="' + x(0) + '" y="' + (by + 22) + '" font-size="14" fill="#fff">Below 70, “definite feeble-mindedness”: the range eugenic laws targeted</text>';
+  rs.innerHTML = g;
+};
+const roRuler = new ResizeObserver(drawRuler);
+roRuler.observe(rs);
+
+/* draw-the-line tool */
+const qn = p => {
+  const a = [-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924];
+  const b = [-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857];
+  const c = [-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878];
+  const d = [0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];
+  const lo = 0.02425;
+  if (p < lo) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p > 1 - lo) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+};
+const zs = Array.from({length: 100}, (_, i) => qn((i + 0.5) / 100));
+const M = {
+  iq: {vals: zs.map(z => 100 + 15 * z), lo: 40, hi: 160, smin: 40, smax: 130, step: 1, bin: 4, below: true, ticks: [40,60,80,100,120,140,160], axis: 'IQ score', label: 'of 100 people labeled as having an intellectual disability', start: 85,
+    presets: [[85, '1959 definition: below 85', 'In 1959 the line sat at 85, so about one in six people fell under it.'],
+              [70, '1973 definition: below 70', 'In 1973 it moved to 70. Millions lost the label overnight without changing at all.']]},
+  bmi: {vals: zs.map(z => 28.7 * Math.exp(0.22 * z)), lo: 15, hi: 52, smin: 16, smax: 45, step: 0.1, bin: 1.5, below: false, ticks: [15,20,25,30,35,40,45,50], axis: 'BMI', label: 'of 100 people labeled overweight or obese', start: 27.8,
+    presets: [[27.8, 'Before 1998: 27.8 and up', 'Before 1998, “overweight” started at about 27.8.'],
+              [25, 'After 1998: 25 and up', 'In 1998 the line dropped to 25. Millions became “overweight” without gaining a pound.']]}
+};
+let mode = 'iq', cut = M.iq.start;
+const plot = $('#plot'), slider = $('#cut');
+const fmt = v => mode === 'iq' ? String(Math.round(v)) : (+v).toFixed(1);
+const isLab = v => M[mode].below ? v < cut : v >= cut;
+const drawPlot = () => {
+  const m = M[mode], W = plot.clientWidth, H = plot.clientHeight;
+  if (!W) return;
+  const ml = 14, mr = 14, mt = 44, mb = 52;
+  const x = v => ml + (v - m.lo) / (m.hi - m.lo) * (W - ml - mr);
+  const binPx = x(m.lo + m.bin) - x(m.lo);
+  const nb = Math.ceil((m.hi - m.lo) / m.bin), stacks = new Array(nb).fill(0);
+  let maxStack = 0;
+  m.vals.forEach(v => { const b = Math.min(nb - 1, Math.max(0, Math.floor((v - m.lo) / m.bin))); stacks[b]++; maxStack = Math.max(maxStack, stacks[b]); });
+  const dpx = Math.min(binPx, (H - mt - mb) / (maxStack + 0.5)), r = Math.max(2, dpx / 2 - 1.2);
+  stacks.fill(0);
+  const base = H - mb, xc = x(cut);
+  let g = '';
+  g += m.below
+    ? '<rect x="' + ml + '" y="' + (mt - 12) + '" width="' + Math.max(0, xc - ml) + '" height="' + (base - mt + 12) + '" fill="var(--red)" opacity=".08"/>'
+    : '<rect x="' + xc + '" y="' + (mt - 12) + '" width="' + Math.max(0, W - mr - xc) + '" height="' + (base - mt + 12) + '" fill="var(--red)" opacity=".08"/>';
+  m.vals.forEach(v => {
+    const b = Math.min(nb - 1, Math.max(0, Math.floor((v - m.lo) / m.bin)));
+    const cx = x(m.lo + (b + 0.5) * m.bin), cy = base - (stacks[b] + 0.5) * dpx;
+    stacks[b]++;
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + (isLab(v) ? 'var(--red)' : 'var(--ink)') + '" opacity="' + (isLab(v) ? 1 : .72) + '"/>';
+  });
+  g += '<line x1="' + ml + '" y1="' + base + '" x2="' + (W - mr) + '" y2="' + base + '" stroke="var(--ink)" stroke-width="1.5"/>';
+  const tk = W < 520 ? m.ticks.filter((_, i) => i % 2 === 0) : m.ticks;
+  tk.forEach(t => {
+    g += '<line x1="' + x(t) + '" y1="' + base + '" x2="' + x(t) + '" y2="' + (base + 6) + '" stroke="var(--ink)"/>';
+    g += '<text x="' + x(t) + '" y="' + (base + 24) + '" text-anchor="middle" fill="var(--muted)">' + t + '</text>';
+  });
+  g += '<text x="' + (W - mr) + '" y="' + (H - 6) + '" text-anchor="end" fill="var(--muted)">' + m.axis + '</text>';
+  g += '<line x1="' + xc + '" y1="' + (mt - 18) + '" x2="' + xc + '" y2="' + (base + 6) + '" stroke="var(--red)" stroke-width="3"/>';
+  const right = xc > W - 120;
+  g += '<text x="' + (right ? xc - 8 : xc + 8) + '" y="' + (mt - 22) + '" text-anchor="' + (right ? 'end' : 'start') + '" font-weight="700" fill="var(--red)">line at ' + fmt(cut) + '</text>';
+  plot.innerHTML = g;
+};
+const roPlot = new ResizeObserver(drawPlot);
+roPlot.observe(plot);
+const update = () => {
+  const m = M[mode];
+  const n = m.vals.filter(isLab).length;
+  $('#count').textContent = n;
+  $('#countLbl').textContent = m.label;
+  $('#lineVal').textContent = (m.below ? 'below ' : '') + fmt(cut) + (m.below ? '' : ' and up');
+  const hit = m.presets.find(p => Math.abs(p[0] - cut) < 1e-6);
+  $('#note').textContent = hit ? hit[2] : 'None of these people changed. Only the line did.';
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v - cut) < 1e-6)));
+  drawPlot();
+};
+const setMode = md => {
+  mode = md;
+  const m = M[md];
+  $('#mIQ').setAttribute('aria-pressed', String(md === 'iq'));
+  $('#mBMI').setAttribute('aria-pressed', String(md === 'bmi'));
+  $('#presets').innerHTML = m.presets.map((p, i) => '<button type="button" id="pre' + i + '" data-v="' + p[0] + '">' + p[1] + '</button>').join('');
+  slider.min = m.smin; slider.max = m.smax; slider.step = m.step;
+  cut = m.start; slider.value = cut;
+  update();
+};
+$('#presets').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  cut = +b.dataset.v; slider.value = cut; update();
+});
+slider.addEventListener('input', () => { cut = +slider.value; update(); });
+$('#mIQ').addEventListener('click', () => setMode('iq'));
+$('#mBMI').addEventListener('click', () => setMode('bmi'));
+setMode('iq');
+}
+</script>
+</body>
+</html>
